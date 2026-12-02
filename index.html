@@ -1,71 +1,146 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de senha</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="src/js/script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Sistema de gerenciamento e chamada de senhas para atendimento.">
+  <title>Clínica | Painel de Atendimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css">
+  <script src="src/js/script.js" defer></script>
 </head>
-
 <body>
-    <!-- Gerar senhas -->
-    <section>
-        <main id="guiche">
-            <div id="painelGerador">
-                <label for="inGuiche" class="label">Guichê: </label>
-                <select name="inGuiche" id="inGuiche" class="input">
-                    <option value="Guiche 01">Guichê 01</option>
-                    <option value="Guiche 02">Guichê 02</option>
-                    <option value="Guiche 03">Guichê 03</option>
-                    <option value="Guiche 04">Guichê 04</option>
-                </select>
-                <label for="inGuiche" class="label">Nome do paciente: </label>
-                <input type="text" name="" id="inNome" class="input" placeholder="Digite o nome do paciente...">
-                <label for="inNascimento" class="label">Data de nascimento do paciente: </label>
-                <input type="date" name="inNascimento" id="inNascimento" class="input">
-                <label for="inMotivo" class="label">Motivo do atendimento: </label>
-                <select name="inMotivo" id="inMotivo" class="input">
-                    <option value="Retirada de exames">Retirada de exames</option>
-                    <option value="Vacinação">Vacinação</option>
-                    <option value="Consulta">Consulta</option>
-                    <option value="Dor intensa">Dor intensa</option>
-                </select>
-                <label for="inPreferenciaEspecial" class="label">Preferencia especial</label>
-                <select name="inPreferenciaEspecial" id="inPreferenciaEspecial" class="input">
-                    <option value="Nenhuma">Nenhuma</option>
-                    <option value="Idoso 80+">Idoso 80+</option>
-                    <option value="Gestante">Gestante</option>
-                    <option value="Lactante">Lactante</option>
-                    <option value="Criança de colo">Criança de colo</option>
-                    <option value="Pessoa com deficiência">Pessoa com deficiência</option>
-                    <option value="Pessoa com autismo">Pessoa com autismo</option>
-                    <option value="Pessoa com obesidade">Pessoa com obesidade</option>
-                    <option value="Pessoa com mobilidade reduzida">Pessoa com mobilidade reduzida</option>
-                </select>
-                <br>
-                <input type="button" value="Gerar senha" onclick="gerarSenha()" class="input">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Painel de atendimento - início">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span><strong>Clínica</strong><small>PAINEL DE ATENDIMENTO</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-indicator"><i></i> Sistema operacional</span>
+      <time id="relogio">--:--</time>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="workspace" aria-labelledby="titulo-operacao">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OPERAÇÃO</p>
+          <h1 id="titulo-operacao">Gerenciar atendimento</h1>
+          <p class="muted">Cadastre pacientes e organize a fila de chamadas.</p>
+        </div>
+        <div class="date-chip" id="dataHoje">Hoje</div>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel form-panel" aria-labelledby="titulo-nova-senha">
+          <div class="panel-heading">
+            <div>
+              <h2 id="titulo-nova-senha">Nova senha</h2>
+              <p class="muted">Preencha os dados para adicionar à fila.</p>
             </div>
-            <table id="tabelaSenhas">
-                <thead>
-                    <tr>
-                        <th>Guichê</th>
-                        <th>Senha</th>
-                    </tr>
-                </thead>
-                <tbody id="tabelaBody">
+            <span class="heading-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="formSenha">
+            <label for="inNome">Nome do paciente <span class="optional">opcional</span></label>
+            <input id="inNome" name="nome" type="text" maxlength="70" placeholder="Nome completo" autocomplete="off">
 
-                </tbody>
+            <div class="form-row">
+              <div>
+                <label for="inNascimento">Data de nascimento</label>
+                <input id="inNascimento" name="nascimento" type="date">
+              </div>
+            </div>
+
+            <label for="inMotivo">Motivo do atendimento</label>
+            <select id="inMotivo" name="motivo">
+              <option>Consulta</option>
+              <option>Retirada de exames</option>
+              <option>Vacinação</option>
+              <option>Dor intensa</option>
+              <option>Outro</option>
+            </select>
+
+            <label for="inPreferenciaEspecial">Preferência especial</label>
+            <select id="inPreferenciaEspecial" name="preferencia">
+              <option value="Nenhuma">Nenhuma</option>
+              <option value="Idoso 80+">Idoso 80+</option>
+              <option value="Gestante">Gestante</option>
+              <option value="Lactante">Lactante</option>
+              <option value="Criança de colo">Criança de colo</option>
+              <option value="Pessoa com deficiência">Pessoa com deficiência</option>
+              <option value="Pessoa com autismo">Pessoa com autismo</option>
+              <option value="Pessoa com mobilidade reduzida">Pessoa com mobilidade reduzida</option>
+            </select>
+
+            <div class="form-note"><span aria-hidden="true">ⓘ</span> A classificação preferencial considera a idade e a preferência informada.</div>
+            <button class="button button-primary button-full" type="submit">Adicionar à fila <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section class="panel queue-panel" aria-labelledby="titulo-fila">
+          <div class="panel-heading">
+            <div>
+              <h2 id="titulo-fila">Fila de espera</h2>
+              <p class="muted">Pacientes aguardando atendimento.</p>
+            </div>
+            <span class="count-pill" id="contadorFila">0 aguardando</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Paciente</th><th>Classificação</th><th>Senha</th></tr></thead>
+              <tbody id="tabelaBody">
+                <tr class="empty-row"><td colspan="3">Nenhuma senha aguardando atendimento.</td></tr>
+              </tbody>
             </table>
-        </main>
+          </div>
+          <div class="queue-footer">
+            <span><i class="legend-dot normal"></i> Normal <i class="legend-dot priority"></i> Preferencial <i class="legend-dot urgent"></i> Prioridade especial</span>
+            <button class="text-button" id="limparFila" type="button">Limpar fila</button>
+          </div>
+        </section>
+      </div>
     </section>
-    <!-- Painel de senhas -->
-    <section>
-        <main id="painel">
 
-        </main>
-    </section>
+    <aside class="dashboard" aria-labelledby="titulo-painel">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">TELA DE CHAMADAS</p>
+          <h2 id="titulo-painel">Painel de atendimento</h2>
+        </div>
+        <span class="live-indicator"><i></i> Ao vivo</span>
+      </div>
+
+      <section class="current-ticket" aria-live="polite">
+        <div class="current-top"><span>ÚLTIMA SENHA CHAMADA</span><span class="call-wave" aria-hidden="true">●</span></div>
+        <div class="ticket-number" id="ultimaSenha">---</div>
+        <div class="ticket-patient" id="ultimoPaciente">Aguardando próxima chamada</div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-bottom"><span>DIRIJA-SE AO</span><strong id="ultimoGuiche">—</strong></div>
+      </section>
+
+      <button class="button call-button" id="btnChamar" type="button">
+        <span class="call-icon" aria-hidden="true">↗</span>
+        <span><strong>Chamar próxima senha</strong><small>Avançar fila de atendimento</small></span>
+        <span class="shortcut" aria-hidden="true">ENTER</span>
+      </button>
+
+      <section class="history-section">
+        <div class="history-heading"><div><h3>Histórico de chamadas</h3><p class="muted">Últimas 10 senhas chamadas</p></div><span class="history-count" id="contadorHistorico">0 / 10</span></div>
+        <ol class="history-list" id="historico">
+          <li class="history-empty">As senhas chamadas aparecerão aqui.</li>
+        </ol>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>Atendimento organizado, cuidado melhor.</span>
+        <span>PAINEL • 01</span>
+      </footer>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
-
 </html>
