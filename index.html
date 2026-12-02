@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de senha</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <script src="src/js/script.js"></script>
+</head>
+
+<body>
+    <!-- Gerar senhas -->
+    <section>
+        <main id="guiche">
+            <div id="painelGerador">
+                <label for="inGuiche" class="label">Guichê: </label>
+                <select name="inGuiche" id="inGuiche" class="input">
+                    <option value="Guiche 01">Guichê 01</option>
+                    <option value="Guiche 02">Guichê 02</option>
+                    <option value="Guiche 03">Guichê 03</option>
+                    <option value="Guiche 04">Guichê 04</option>
+                </select>
+                <label for="inGuiche" class="label">Nome do paciente: </label>
+                <input type="text" name="" id="inNome" class="input" placeholder="Digite o nome do paciente...">
+                <label for="inNascimento" class="label">Data de nascimento do paciente: </label>
+                <input type="date" name="inNascimento" id="inNascimento" class="input">
+                <label for="inMotivo" class="label">Motivo do atendimento: </label>
+                <select name="inMotivo" id="inMotivo" class="input">
+                    <option value="Retirada de exames">Retirada de exames</option>
+                    <option value="Vacinação">Vacinação</option>
+                    <option value="Consulta">Consulta</option>
+                    <option value="Dor intensa">Dor intensa</option>
+                </select>
+                <label for="inPreferenciaEspecial" class="label">Preferencia especial</label>
+                <select name="inPreferenciaEspecial" id="inPreferenciaEspecial" class="input">
+                    <option value="Nenhuma">Nenhuma</option>
+                    <option value="Idoso 80+">Idoso 80+</option>
+                    <option value="Gestante">Gestante</option>
+                    <option value="Lactante">Lactante</option>
+                    <option value="Criança de colo">Criança de colo</option>
+                    <option value="Pessoa com deficiência">Pessoa com deficiência</option>
+                    <option value="Pessoa com autismo">Pessoa com autismo</option>
+                    <option value="Pessoa com obesidade">Pessoa com obesidade</option>
+                    <option value="Pessoa com mobilidade reduzida">Pessoa com mobilidade reduzida</option>
+                </select>
+                <br>
+                <input type="button" value="Gerar senha" onclick="gerarSenha()" class="input">
+            </div>
+            <table id="tabelaSenhas">
+                <thead>
+                    <tr>
+                        <th>Guichê</th>
+                        <th>Senha</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaBody">
+
+                </tbody>
+            </table>
+        </main>
+    </section>
+    <!-- Painel de senhas -->
+    <section>
+        <main id="painel">
+
+        </main>
+    </section>
+</body>
+
+</html>

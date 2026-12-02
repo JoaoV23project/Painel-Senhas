@@ -1,0 +1,47 @@
+:root {
+    --vw: 97vw;
+    --vh: 97vh;
+}
+
+body {
+    display: grid;
+    justify-items: center;
+}
+
+#guiche{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 5px;
+    width: var(--vw);
+    height: var(--vh);
+    border: 5px solid red;
+}
+.input{
+    width: 30vw;
+    height: 5vh;
+    font-size: 3vh;
+    margin: 10px;
+    border-radius: 12px;
+}
+.label{
+    display: grid;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    justify-items: center;
+    font-size: 3vh;
+}
+#painelGerador, #tabelaSenhas{
+    border: 5px solid blue;
+}
+#tabelaSenhas{
+    width: 30vw;
+}
+thead{
+    background-color:#5bcebf;
+}
+#painel{
+    width: var(--vw);
+    height: var(--vh);
+    margin: 5px;
+    border: 5px solid green;
+}
